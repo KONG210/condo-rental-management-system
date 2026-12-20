@@ -1,0 +1,1020 @@
+/* admin.css — สไตล์เฉพาะหน้าแอดมิน (จัดการห้อง + จัดการบัญชีผู้ดูแล) ใช้คู่กับ style.css
+   โครงตาม Figma หน้า 05 (Product/Service Management) และ 06 (User account management)
+   หน้าตา (การ์ด ช่องกรอก dropdown ปุ่ม) ใช้ชุดเดียวกับหน้าอื่นของเว็บ */
+
+/* พื้นหลังเทาฟ้า ให้การ์ดขาวเด่น */
+.admin-body,
+.admin-body--soft {
+  background: var(--surface);
+}
+
+/* ================= ช่องกรอก (ใช้ร่วมกันในหน้าจัดการห้อง) ================= */
+/* แบบเดียวกับกล่องตัวกรองหน้าค้นหา: สูง 44px มุมโค้ง พื้นเทาฟ้า กดแล้วขอบฟ้า */
+.search-card input,
+.room-editor input[type='text'],
+.room-editor input[type='number'],
+.room-editor input[type='email'],
+.room-editor input[type='tel'],
+.room-editor textarea,
+.search-card .dropdown__button,
+.room-editor .dropdown__button {
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background-color: var(--surface);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--heading);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.search-card .dropdown__button,
+.room-editor .dropdown__button {
+  padding-right: 38px;
+  background-position: right 12px center;
+}
+
+.room-editor textarea {
+  height: auto;
+  min-height: 140px;
+  padding: 12px 14px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+/* ข้อความตัวอย่างสีอ่อน ไม่ให้ดูเหมือนค่าที่กรอกแล้ว */
+.search-card ::placeholder,
+.room-editor ::placeholder {
+  font-weight: 400;
+  color: #a0a4aa;
+}
+
+.search-card input:hover,
+.room-editor input:hover,
+.room-editor textarea:hover,
+.dropdown:hover > .dropdown__button {
+  background-color: #e4e6eb;
+}
+
+.search-card input:focus,
+.room-editor input:focus,
+.room-editor textarea:focus,
+.search-card .dropdown.is-open > .dropdown__button,
+.room-editor .dropdown.is-open > .dropdown__button,
+.search-card .dropdown__button:focus-visible,
+.room-editor .dropdown__button:focus-visible {
+  outline: none;
+  border-color: var(--primary);
+  background-color: #fff;
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.room-editor input[readonly] {
+  background: #e9ebee;
+  color: var(--text-2);
+}
+
+/* dropdown ที่ข้อมูลผิด: ขอบแดงที่ปุ่ม (select ตัวจริงซ่อนอยู่) */
+.dropdown:has(select.is-invalid) > .dropdown__button {
+  border-color: var(--danger);
+}
+
+.search-card .field label,
+.room-editor .field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+/* ================= หน้าจัดการห้อง ================= */
+
+/* ซ้าย: หัวข้อ + กล่องค้นหา (303px) · ขวา: ตาราง */
+.admin-layout {
+  display: grid;
+  grid-template-columns: 303px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  margin-bottom: 32px;
+}
+
+@media (max-width: 960px) {
+  .admin-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+.admin-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--heading);
+  margin: 0 0 16px;
+}
+
+/* การ์ดขาวมีเงา (กล่องค้นหา ตาราง ฟอร์ม) */
+.search-card,
+.table-card,
+.form-section {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.search-card {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.search-card h2 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--heading);
+  margin: 0;
+}
+
+.search-card__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.search-card__actions {
+  display: flex;
+}
+
+.btn--search-room {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.table-card {
+  overflow: hidden;
+}
+
+.table-card .table th {
+  background: #f7f8fa;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-2);
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--divider);
+}
+
+.table-card .table td {
+  color: var(--heading);
+  border-bottom-color: #eef0f3;
+  vertical-align: middle;
+}
+
+.table-card .table tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.table-card .table tbody tr:hover {
+  background: #f7f8fa;
+}
+
+/* แถวของห้องที่กำลังแก้ไขในฟอร์มด้านล่าง */
+.table-card .table tbody tr.is-editing {
+  background: var(--primary-soft);
+  box-shadow: inset 3px 0 0 var(--primary);
+}
+
+.table-card .table th:last-child,
+.table-card .table td:last-child {
+  text-align: right;
+}
+
+.table-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.table-footer .pagination {
+  margin-top: 0;
+}
+
+/* รูปในตาราง: ใหญ่พอดูออกว่าเป็นห้องไหน */
+.thumb {
+  width: 64px;
+  height: 44px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--placeholder);
+}
+
+.thumb img,
+.thumb .img-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.thumb .img-placeholder svg {
+  width: 20px;
+  height: 20px;
+}
+
+.room-id {
+  font-weight: 700;
+}
+
+/* ป้ายประเภทห้อง: ฟ้าอ่อนแบบป้ายบนการ์ดห้อง */
+.pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--primary-soft);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+/* ป้ายสถานะ: Available เขียว / Occupied เทา (ตาม wireframe) */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-pill::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-pill--available {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.status-pill--occupied {
+  background: #edf0f3;
+  color: #5f6b7a;
+}
+
+.row-actions {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--surface);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.icon-btn img {
+  width: 15px;
+  height: 15px;
+}
+
+.icon-btn:hover:not(:disabled) {
+  background: #e4e6eb;
+}
+
+.icon-btn[data-action='delete']:hover:not(:disabled) {
+  background: #fde8e8;
+}
+
+.icon-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.icon-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- ฟอร์มเพิ่ม/แก้ไขห้อง: แท็บด้านบน + การ์ดย่อยตามหัวข้อ ---------- */
+.room-editor {
+  scroll-margin-top: 96px; /* เลื่อนมาแล้วไม่โดน header ทับ */
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  padding: 0 0 16px;
+  overflow-x: auto;
+}
+
+.tab {
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  color: #8a8d91;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tab:hover:not(:disabled) {
+  background: #e4e6eb;
+}
+
+.tab[aria-selected='true'] {
+  background: #fff;
+  color: var(--heading);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), inset 0 -3px 0 var(--admin-green);
+}
+
+.tab:disabled {
+  cursor: not-allowed;
+}
+
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-section {
+  border: 0;
+  padding: 24px;
+  margin: 0;
+  min-width: 0;
+}
+
+/* legend ใน fieldset จัดตำแหน่งยาก ใช้ float ให้อยู่ในการ์ด */
+.form-section > legend {
+  float: left;
+  width: 100%;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--heading);
+  padding: 0;
+  margin: 0 0 18px;
+}
+
+.form-section > legend + * {
+  clear: both;
+}
+
+.room-editor .field {
+  gap: 6px;
+}
+
+.form-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 16px;
+  row-gap: 18px;
+}
+
+@media (max-width: 860px) {
+  .form-grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .form-grid--3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* เครื่องใช้ไฟฟ้า: 5 คอลัมน์ เช็กบ็อกซ์ + ชื่อ (ช่องเลขซีเรียลโผล่เมื่อติ๊ก) */
+.appliance-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 900px) {
+  .appliance-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.appliance-option {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  transition: background-color 0.15s ease;
+}
+
+.appliance-option:has(input[type='checkbox']:checked) {
+  background: #e8f1ee;
+  box-shadow: inset 0 0 0 1px rgba(47, 93, 80, 0.35);
+}
+
+.room-editor .appliance-option label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--heading);
+  cursor: pointer;
+}
+
+.appliance-option input[type='checkbox'] {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 1.5px solid #bcc0c4;
+  border-radius: 6px;
+  background: #fff;
+  flex-shrink: 0;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.appliance-option input[type='checkbox']:checked {
+  border-color: var(--admin-green);
+  background: var(--admin-green);
+}
+
+.appliance-option input[type='checkbox']:checked::after {
+  content: '✓';
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.appliance-option input[type='checkbox']:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.room-editor .appliance-option input[type='text'] {
+  height: 36px;
+  margin-top: 8px;
+  padding: 0 10px;
+  font-size: 13px;
+  background-color: #fff;
+}
+
+/* รูปห้อง: กล่องเส้นประให้กดเลือกไฟล์ + รายการรูป */
+.dropzone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 170px;
+  padding: 20px;
+  border: 2px dashed #ccd0d5;
+  border-radius: 14px;
+  background: #fafbfc;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.dropzone:hover,
+.dropzone:focus-within {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.dropzone__icon {
+  width: 40px;
+  height: 40px;
+  color: var(--primary);
+}
+
+.dropzone input[type='file'] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.room-editor .dropzone .dropzone__text {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.dropzone__text strong {
+  font-size: 15px;
+  color: var(--heading);
+}
+
+.hint {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-2);
+  margin: 8px 0 0;
+}
+
+.image-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.image-list:empty {
+  display: none;
+}
+
+.image-item {
+  position: relative;
+  width: 132px;
+  height: 96px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--placeholder);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.image-item img,
+.image-item .img-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.image-item__remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(17, 24, 39, 0.75);
+  color: #fff;
+  cursor: pointer;
+}
+
+.image-item__remove:hover {
+  background: var(--danger);
+}
+
+.image-item__tag {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--heading);
+}
+
+/* แถบปุ่มติดขอบล่างจอ: ไม่ต้องเลื่อนลงสุดเพื่อกดบันทึก */
+.form-actions--sticky {
+  position: sticky;
+  bottom: 16px;
+  z-index: 5;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.form-actions--sticky .btn-pill {
+  min-width: 120px;
+  border-radius: 10px;
+}
+
+/* ================= หน้าจัดการบัญชีผู้ดูแล ================= */
+/* หน้าตาชุดเดียวกับหน้าจัดการห้อง: การ์ดขาวมีเงา ช่องกรอกพื้นเทาฟ้า ปุ่ม .btn-pill */
+
+.account-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.account-head .eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--admin-green);
+  margin: 0 0 8px;
+}
+
+.account-head h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--heading);
+  margin: 0 0 6px;
+}
+
+.account-head__lead {
+  font-size: 15px;
+  color: var(--text-2);
+  margin: 0;
+}
+
+.btn--add-admin {
+  border-radius: 10px;
+}
+
+.account-card,
+.account-form-card,
+.activity-log {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.account-card {
+  padding: 20px 20px 16px;
+}
+
+/* ตัวกรอง: ช่องค้นหา (มีไอคอนแว่น) + 2 dropdown */
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px 200px;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.filters__search {
+  position: relative;
+}
+
+.filters__search svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: var(--text-2);
+  pointer-events: none;
+}
+
+.filters input,
+.filters .dropdown__button,
+.account-grid input,
+.account-grid .dropdown__button {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background-color: var(--surface);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--heading);
+  box-shadow: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.filters input {
+  padding-left: 42px;
+}
+
+.filters .dropdown__button,
+.account-grid .dropdown__button {
+  padding-right: 38px;
+  background-position: right 12px center;
+}
+
+.filters ::placeholder,
+.account-grid ::placeholder {
+  font-weight: 400;
+  color: #a0a4aa;
+}
+
+.filters input:hover,
+.account-grid input:hover {
+  background-color: #e4e6eb;
+}
+
+.filters input:focus,
+.account-grid input:focus,
+.filters .dropdown.is-open > .dropdown__button,
+.account-grid .dropdown.is-open > .dropdown__button,
+.filters .dropdown__button:focus-visible,
+.account-grid .dropdown__button:focus-visible {
+  outline: none;
+  border-color: var(--primary);
+  background-color: #fff;
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.account-grid input[readonly] {
+  background: #e9ebee;
+  color: var(--text-2);
+}
+
+@media (max-width: 760px) {
+  .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .filters__search {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ตาราง: หัวตารางเทาอ่อนแบบหน้าจัดการห้อง */
+.account-table th {
+  background: #f7f8fa;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  padding: 12px 12px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.account-table td {
+  font-size: 14px;
+  color: var(--heading);
+  padding: 14px 12px;
+  border-bottom: 1px solid #eef0f3;
+  vertical-align: middle;
+  white-space: normal;
+}
+
+.account-table tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.account-table tbody tr:hover {
+  background: #f7f8fa;
+}
+
+.account-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.account-table td:last-child,
+.account-table th:last-child {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.account-table__address {
+  max-width: 180px;
+  font-size: 13px;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+.you-tag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* ป้ายบทบาท */
+.role-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #edf0f3;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4b5563;
+  white-space: nowrap;
+}
+
+.role-pill--super {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+/* ป้ายสถานะบัญชี: Active เขียว / Inactive เทา (มีจุดหน้าคำ แบบป้ายสถานะห้อง) */
+.account-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.account-status::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.account-status--active {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.account-status--inactive {
+  background: #edf0f3;
+  color: #5f6b7a;
+}
+
+.account-count {
+  font-size: 13px;
+  color: var(--text-2);
+  margin: 12px 0 0;
+}
+
+/* Activity log: การ์ดพับได้ */
+.activity-log {
+  margin-top: 16px;
+  padding: 0 20px;
+}
+
+.activity-log > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--heading);
+  cursor: pointer;
+  list-style: none;
+}
+
+.activity-log > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* ลูกศรหมุนตอนเปิด */
+.activity-log > summary::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--text-2);
+  border-bottom: 2px solid var(--text-2);
+  transform: rotate(-45deg);
+  transition: transform 0.2s ease;
+}
+
+.activity-log[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.activity-log > summary .muted {
+  font-weight: 500;
+}
+
+.activity-log__status {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.activity-log__list {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  max-height: 360px;
+  overflow-y: auto;
+  border-top: 1px solid var(--divider);
+}
+
+.activity-log__list li {
+  display: grid;
+  grid-template-columns: 180px 120px minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eef0f3;
+  font-size: 13px;
+}
+
+.activity-log__time {
+  color: var(--text-2);
+}
+
+.activity-log__user {
+  font-weight: 700;
+  color: var(--heading);
+}
+
+.activity-log__text {
+  color: var(--heading);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .activity-log__list li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+/* ฟอร์มเพิ่ม/แก้ไขบัญชี (แสดงแทนตาราง) */
+.account-form-card {
+  padding: 28px;
+}
+
+.account-form-card h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--heading);
+  margin: 0 0 20px;
+}
+
+.account-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 20px;
+  row-gap: 18px;
+}
+
+.account-grid .field {
+  gap: 6px;
+}
+
+.account-grid .field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.account-grid .field--wide {
+  grid-column: 1 / -1;
+}
+
+.dropdown:has(select.is-invalid) > .dropdown__button {
+  border-color: var(--danger);
+}
+
+@media (max-width: 760px) {
+  .account-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .account-form-card {
+    padding: 20px;
+  }
+}
+
+.account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--divider);
+}
+
+.account-actions__right {
+  display: flex;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.account-actions .btn-pill {
+  min-width: 120px;
+  border-radius: 10px;
+}
+
+.account-form-card .form-error {
+  margin-top: 20px;
+}
